@@ -331,6 +331,18 @@ struct Graph {
 
         return nullptr;
     }
+
+    ~Graph() {
+        for (int i = 0; i < vertices.size(); i++) {
+            Vertex* v = vertices[i];
+
+            for (int j = 0; j < v->edgeList.size(); j++) {
+                delete v->edgeList[j];
+            }
+
+            delete v;
+        }
+    }
 };
 
 inline std::ostream &operator<<(std::ostream &os, const Graph &g) {
