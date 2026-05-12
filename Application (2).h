@@ -9,6 +9,8 @@ class Application : public bobcat::Application_ {
     bobcat::Window* window;
     bobcat::Dropdown* fromDropdown;
     bobcat::Dropdown* toDropdown;
+    bobcat::Dropdown* preferenceDropdown;
+
 
     bobcat::Button* searchButton;
 
@@ -16,6 +18,9 @@ class Application : public bobcat::Application_ {
 
     Graph g;
     ArrayList<Vertex*> cities;
+
+    int times[20][20];
+    int costs[20][20];
 
     void initData();
     void initInterface();
